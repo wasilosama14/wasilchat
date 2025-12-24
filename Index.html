@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ونسة - محادثة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ========= CSS Variables (Theme) ========= */
+    :root {
+      --color-primary-dark: #0d1b2a;
+      --color-primary: #1b263b;
+      --color-secondary: #415a77;
+      --color-accent: #4361ee;
+      --color-accent-light: #4895ef;
+      --color-text-primary: #e6edf3;
+      --color-text-secondary: #a0aec0;
+      --color-text-muted: #718096;
+      --color-background: #0b1218;
+      --color-surface: #111b21;
+      --color-border: #2a3942;
+      --color-success: #00a884;
+      --color-error: #ef4444;
+      --color-warning: #f59e0b;
+      --color-admin: #8b5cf6;
+      --font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      --border-radius: 1rem;
+      --transition-speed: 0.2s;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--color-background);
+      color: var(--color-text-primary);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #app {
+      height: 100vh;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--color-primary-dark);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ========= Welcome Screen ========= */
+    .welcome-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      height: 100%;
+      background: linear-gradient(180deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      text-align: center;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-brand-large {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .app-logo-large {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: white;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-logo-large:hover {
+      transform: scale(1.05);
+    }
+
+    .app-logo-large.admin-active {
+      background: linear-gradient(135deg, var(--color-admin) 0%, #a78bfa 100%);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(139, 92, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+    }
+
+    .click-effect {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: clickRipple 0.6s ease-out;
+    }
+
+    @keyframes clickRipple {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(4); opacity: 0; }
+    }
+
+    .app-title-large {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--color-text-primary), var(--color-accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .app-subtitle-large {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 3rem;
+    }
+
+    .auth-options {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .auth-btn {
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      border: none;
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .auth-btn-primary {
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+      color: white;
+      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.3);
+    }
+
+    .auth-btn-secondary {
+      background-color: transparent;
+      color: var(--color-text-secondary);
+      border: 2px solid var(--color-border);
+    }
+
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+    }
+
+    .auth-btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ========= Forms ========= */
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      height: 100%;
+      background: linear-gradient(180deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .form-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--color-text-primary);
+    }
+
+    .form-subtitle {
+      color: var(--color-text-secondary);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .auth-form {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .form-input {
+      width: 100%;
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      color: var(--color-text-primary);
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+      outline: none;
+      transition: all var(--transition-speed) ease;
+      text-align: center;
+    }
+
+    .form-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .form-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+      border: none;
+      border-radius: 1rem;
+      padding: 1rem;
+      color: white;
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.3);
+      margin-top: 0.5rem;
+    }
+
+    .form-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+    }
+
+    .form-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: color var(--transition-speed) ease;
+      width: 100%;
+    }
+
+    .back-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    .top-back-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      color: var(--color-text-secondary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed) ease;
+      z-index: 10;
+    }
+
+    .top-back-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--color-text-primary);
+    }
+
+    /* ========= STATUS BAR FIXED ========= */
+    .status-bar {
+      padding: 0.4rem 1.25rem;
+      background-color: rgba(13, 27, 42, 0.8);
+      color: var(--color-text-secondary);
+      font-size: 0.75rem;
+      text-align: center;
+      border-top: 1px solid var(--color-border);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 600px;
+      margin: 0 auto;
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    /* ========= User ID Display (Improved) ========= */
+    .user-id-display {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .user-id-label {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+    }
+
+    .user-id-value {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--color-accent-light);
+      word-break: break-all;
+      direction: ltr;
+      padding: 0.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 0.5rem;
+    }
+
+    .copy-id-btn {
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .copy-id-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
+    }
+
+    .copy-id-btn.copied {
+      background: linear-gradient(135deg, var(--color-success) 0%, #10b981 100%);
+      transform: scale(0.98);
+    }
+
+    .pin-display {
+      background-color: rgba(67, 97, 238, 0.1);
+      border: 2px solid var(--color-accent);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .pin-label {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .pin-value {
+      font-family: monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.5rem;
+      color: var(--color-accent-light);
+      direction: ltr;
+      margin: 1rem 0;
+    }
+
+    .pin-warning {
+      color: var(--color-warning);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ========= Tabs ========= */
+    .tabs-container {
+      display: flex;
+      background: var(--color-primary);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 1rem;
+      background: none;
+      border: none;
+      color: var(--color-text-secondary);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab.active {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+      background: rgba(67, 97, 238, 0.1);
+    }
+
+    .tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-content {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ========= Contacts List ========= */
+    .contacts-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.5rem;
+      padding-bottom: 60px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--color-text-muted);
+      padding: 3rem 1rem;
+      font-size: 1rem;
+    }
+
+    .user-item {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: var(--border-radius);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      border: 1px solid transparent;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .user-item:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+      border-color: var(--color-border);
+      transform: translateY(-1px);
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: white;
+      margin-left: 0.75rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .user-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+      color: var(--color-text-primary);
+    }
+
+    .user-status {
+      font-size: 0.85rem;
+      color: var(--color-success);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--color-success);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .user-pin {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      direction: ltr;
+      font-family: monospace;
+    }
+
+    /* ========= Search Container ========= */
+    .search-container {
+      padding: 1rem;
+      background: var(--color-primary);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .search-input-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 2rem;
+      padding: 0.75rem 3rem 0.75rem 1rem;
+      color: var(--color-text-primary);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      outline: none;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+      font-size: 1.2rem;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      padding: 0.25rem;
+      font-size: 1.2rem;
+      display: none;
+    }
+
+    .search-clear:hover {
+      color: var(--color-text-primary);
+    }
+
+    /* ========= Chat Panel ========= */
+    .chat-panel {
+      width: 100%;
+      background-color: var(--color-surface);
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(67, 97, 238, 0.05) 0%, transparent 55%),
+        radial-gradient(circle at 75% 75%, rgba(13, 27, 42, 0.08) 0%, transparent 55%);
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+
+    .chat-panel.active {
+      display: flex;
+    }
+
+    .chat-header {
+      padding: 0.75rem 1.25rem;
+      background-color: var(--color-primary);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .chat-partner-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .chat-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .chat-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chat-avatar-text {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* ========= Messages ========= */
+    .messages-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      scroll-behavior: smooth;
+      padding-bottom: 100px;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 0.75rem 1rem;
+      border-radius: 1.125rem;
+      position: relative;
+      word-wrap: break-word;
+      animation: fadeInUp 0.25s ease-out;
+      line-height: 1.4;
+      user-select: none;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .message.long-press {
+      transform: scale(0.98);
+      box-shadow: 0 0 15px rgba(67, 97, 238, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.sent {
+      align-self: flex-end;
+      background-color: #005c4b;
+      border-bottom-right-radius: 0.5rem;
+      color: white;
+    }
+
+    .message.received {
+      align-self: flex-start;
+      background-color: #202c33;
+      border-bottom-left-radius: 0.5rem;
+      color: var(--color-text-primary);
+    }
+
+    .message-text {
+      font-size: 0.95rem;
+    }
+
+    .message-time {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: left;
+      margin-top: 0.25rem;
+      direction: ltr;
+    }
+
+    .message.received .message-time {
+      color: var(--color-text-muted);
+    }
+
+    /* ========= Message Delete Modal ========= */
+    .delete-message-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .delete-message-content {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      width: 90%;
+      max-width: 300px;
+      border: 1px solid var(--color-error);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .delete-message-icon {
+      font-size: 2.5rem;
+      color: var(--color-error);
+      margin-bottom: 1rem;
+    }
+
+    .delete-message-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--color-text-primary);
+    }
+
+    .delete-message-text {
+      color: var(--color-text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .delete-message-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .delete-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--color-error) 0%, #f87171 100%);
+      border: none;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      color: white;
+      font-family: var(--font-family);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .delete-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+    }
+
+    .cancel-btn {
+      flex: 1;
+      background: transparent;
+      border: 2px solid var(--color-border);
+      border-radius: 1rem;
+      padding: 0.75rem;
+      color: var(--color-text-secondary);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .cancel-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ========= Message Input ========= */
+    .message-input-container {
+      padding: 1rem 1.25rem;
+      background-color: var(--color-primary);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      gap: 0.75rem;
+      flex-shrink: 0;
+      position: fixed;
+      bottom: 30px;
+      left: 0;
+      right: 0;
+      max-width: 600px;
+      margin: 0 auto;
+      backdrop-filter: blur(10px);
+      z-index: 90;
+    }
+
+    .message-input {
+      flex: 1;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 2rem;
+      padding: 0.75rem 1.25rem;
+      color: var(--color-text-primary);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      outline: none;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .message-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed) ease;
+      box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    }
+
+    .send-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* ========= Main App ========= */
+    .app-header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      min-height: 70px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .app-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    .app-title {
+      h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        background: linear-gradient(to right, var(--color-text-primary), var(--color-accent-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    .app-subtitle {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      margin-top: -3px;
+      font-weight: 300;
+    }
+
+    .user-info-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--color-text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: 50%;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .logout-btn:hover {
+      color: var(--color-error);
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .app-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .contacts-panel {
+      width: 100%;
+      background-color: var(--color-surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ========= Admin Panel Styles ========= */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .admin-modal {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      width: 90%;
+      max-width: 350px;
+      border: 2px solid var(--color-admin);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .admin-modal-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-modal-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--color-text-primary);
+    }
+
+    .admin-modal-subtitle {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .admin-error {
+      color: var(--color-error);
+      font-size: 0.9rem;
+      margin: 1rem 0;
+      min-height: 1.5rem;
+    }
+
+    .admin-input {
+      width: 100%;
+      background: var(--color-surface);
+      border: 2px solid var(--color-admin);
+      border-radius: 1rem;
+      padding: 1rem;
+      color: var(--color-text-primary);
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      outline: none;
+      text-align: center;
+    }
+
+    .admin-input:focus {
+      border-color: var(--color-accent-light);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .admin-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--color-admin) 0%, #a78bfa 100%);
+      border: none;
+      border-radius: 1rem;
+      padding: 1rem;
+      color: white;
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      margin-bottom: 0.75rem;
+    }
+
+    .admin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3);
+    }
+
+    .admin-btn-secondary {
+      background: transparent;
+      border: 2px solid var(--color-border);
+      color: var(--color-text-secondary);
+    }
+
+    .admin-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .admin-panel {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-primary-dark);
+    }
+
+    .admin-header {
+      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-header-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--color-admin) 0%, #a78bfa 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: white;
+    }
+
+    .admin-subtitle {
+      color: var(--color-text-muted);
+      font-size: 0.7rem;
+      margin-top: -3px;
+      font-weight: 300;
+    }
+
+    .admin-stats {
+      padding: 1rem;
+      background: var(--color-primary);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .stat-box {
+      background: var(--color-surface);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid var(--color-border);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-accent-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .admin-content {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-search-box {
+      padding: 1rem;
+      background: var(--color-primary);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .admin-search-input {
+      width: 100%;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 2rem;
+      padding: 0.75rem 1.25rem;
+      color: var(--color-text-primary);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .admin-search-input:focus {
+      border-color: var(--color-accent);
+    }
+
+    .admin-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .admin-item {
+      background: var(--color-surface);
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+    }
+
+    .admin-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .admin-user-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--color-text-primary);
+    }
+
+    .admin-user-id {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      direction: ltr;
+    }
+
+    .admin-user-email {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .admin-user-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .delete-user-btn {
+      background: linear-gradient(135deg, var(--color-error) 0%, #f87171 100%);
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.5rem 1rem;
+      color: white;
+      font-family: var(--font-family);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .delete-user-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .highlight {
+      background-color: rgba(67, 97, 238, 0.3);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* ========= Success Registration Page ========= */
+    .success-info-box {
+      background: var(--color-surface);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--color-success);
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      color: var(--color-success);
+      margin-bottom: 1rem;
+    }
+
+    .success-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--color-success);
+    }
+
+    .success-subtitle {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--color-surface);
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+    }
+
+    .info-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--color-text-primary);
+    }
+
+    .info-card-content {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--color-accent-light);
+      word-break: break-all;
+      direction: ltr;
+      padding: 0.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 0.5rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .quick-action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--color-success) 0%, #10b981 100%);
+      border: none;
+      border-radius: 1rem;
+      padding: 1rem;
+      color: white;
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    .quick-action-btn.secondary {
+      background: transparent;
+      border: 2px solid var(--color-border);
+      color: var(--color-text-secondary);
+      box-shadow: none;
+    }
+
+    .quick-action-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ========= Scrollbar ========= */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-secondary);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-accent);
+    }
+
+    /* ========= Responsive ========= */
+    @media (max-width: 480px) {
+      .app-header { padding: 0.9rem 1rem; min-height: 60px; }
+      .app-logo { width: 36px; height: 36px; font-size: 1.1rem; }
+      .app-title h1 { font-size: 1.2rem; }
+      .messages-container { padding: 1rem; padding-bottom: 100px; }
+      .message { max-width: 85%; }
+      .app-logo-large { width: 70px; height: 70px; font-size: 2rem; }
+      .app-title-large { font-size: 2rem; }
+      .status-bar { font-size: 0.7rem; padding: 0.3rem 1rem; }
+      .message-input-container { padding: 0.8rem 1rem; }
+      .form-container { padding: 1rem; }
+      .pin-value { font-size: 1.8rem; letter-spacing: 0.3rem; }
+      .success-icon { font-size: 2.5rem; }
+      .success-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <!-- سيتم عرض الواجهة هنا -->
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    doc,
+    setDoc,
+    deleteDoc,
+    query,
+    orderBy,
+    onSnapshot,
+    serverTimestamp,
+    getDoc,
+    updateDoc,
+    where,
+    arrayUnion,
+    arrayRemove
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAOcGS-KNsMbVBcPAyW8HFsb8J2kL1SVqg",
+    authDomain: "wasilocaht.firebaseapp.com",
+    projectId: "wasilocaht",
+    storageBucket: "wasilocaht.firebasestorage.app",
+    messagingSenderId: "1027265093932",
+    appId: "1:1027265093932:web:3bf393e0a2c1bb69284c89"
+  };
+
+  // تهيئة Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // متغيرات التطبيق
+  let userId = null;
+  let userName = null;
+  let userData = null;
+  let currentChatId = null;
+  let currentChatPartner = null;
+  let currentChatType = 'private';
+  
+  // متغيرات الأدمن
+  let adminClickCount = 0;
+  let adminClickTimeout = null;
+  const ADMIN_PASSWORD = "hildismywife1019";
+  
+  const root = document.getElementById("app");
+
+  // ========== بدء التطبيق ==========
+  function initApp() {
+    // التحقق من وضع الأدمن أولاً
+    const adminMode = localStorage.getItem("adminMode");
+    if (adminMode === "true") {
+      renderAdminPanel();
+      return;
+    }
+    
+    // التحقق من وجود بيانات المستخدم المحفوظة
+    const savedUserData = localStorage.getItem("userData");
+    
+    if (savedUserData) {
+      try {
+        userData = JSON.parse(savedUserData);
+        userId = userData.userId;
+        userName = userData.userName;
+        renderMainApp();
+      } catch (e) {
+        console.error("خطأ في تحميل بيانات المستخدم:", e);
+        localStorage.removeItem("userData");
+        renderWelcomeScreen();
+      }
+    } else {
+      renderWelcomeScreen();
+    }
+  }
+
+  // ========== شاشة الترحيب ==========
+  function renderWelcomeScreen() {
+    root.innerHTML = `
+      <div class="welcome-container">
+        <div class="app-brand-large">
+          <div class="app-logo-large" id="adminTrigger">و</div>
+          <h1 class="app-title-large">ونسة</h1>
+          <p class="app-subtitle-large">محادثة خاصة وآمنة</p>
+        </div>
+        
+        <div class="auth-options">
+          <button class="auth-btn auth-btn-primary" id="registerBtn">
+            <i class="fas fa-user-plus"></i> تسجيل جديد
+          </button>
+          <button class="auth-btn auth-btn-secondary" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+          </button>
+        </div>
+        
+        <div class="status-bar">هدية من واصل</div>
+      </div>
+    `;
+
+    document.getElementById("registerBtn").addEventListener("click", renderRegisterScreen);
+    document.getElementById("loginBtn").addEventListener("click", renderLoginScreen);
+    
+    // إعداد مشغل الأدمن
+    setupAdminTrigger();
+  }
+
+  // ========== إعداد مشغل الأدمن ==========
+  function setupAdminTrigger() {
+    const adminTrigger = document.getElementById("adminTrigger");
+    
+    adminTrigger.addEventListener("click", (e) => {
+      adminClickCount++;
+      
+      // تأثير بصري خفيف
+      createClickEffect(e, adminTrigger);
+      
+      // إعادة تعيين العداد بعد 3 ثوان
+      if (adminClickTimeout) clearTimeout(adminClickTimeout);
+      adminClickTimeout = setTimeout(() => {
+        adminClickCount = 0;
+      }, 3000);
+      
+      // تفعيل الأدمن بعد 15 نقرة
+      if (adminClickCount >= 15) {
+        adminClickCount = 0;
+        clearTimeout(adminClickTimeout);
+        showAdminModal();
+      }
+    });
+  }
+  
+  // ========== تأثير النقرات ==========
+  function createClickEffect(event, parentElement) {
+    const rect = parentElement.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    
+    const effect = document.createElement("div");
+    effect.className = "click-effect";
+    effect.style.left = x + "px";
+    effect.style.top = y + "px";
+    
+    parentElement.appendChild(effect);
+    
+    setTimeout(() => {
+      if (effect.parentNode === parentElement) {
+        parentElement.removeChild(effect);
+      }
+    }, 600);
+  }
+
+  // ========== نافذة الأدمن ==========
+  function showAdminModal() {
+    const modal = document.createElement("div");
+    modal.className = "modal-overlay";
+    modal.innerHTML = `
+      <div class="admin-modal">
+        <div class="admin-modal-header">
+          <div class="admin-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h2 class="admin-modal-title">وضع الأدمن</h2>
+          <p class="admin-modal-subtitle">أدخل كلمة المرور للوصول لوضع المشرف</p>
+        </div>
+        
+        <div class="admin-error" id="adminError"></div>
+        
+        <input type="password" class="admin-input" id="adminPassword" 
+               placeholder="كلمة المرور" autocomplete="off" autofocus>
+        
+        <button class="admin-btn" id="adminLoginBtn">دخول</button>
+        <button class="admin-btn admin-btn-secondary" id="adminCancelBtn">إلغاء</button>
+      </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    const passwordInput = document.getElementById("adminPassword");
+    const loginBtn = document.getElementById("adminLoginBtn");
+    const cancelBtn = document.getElementById("adminCancelBtn");
+    const errorEl = document.getElementById("adminError");
+    
+    const handleLogin = () => {
+      if (passwordInput.value === ADMIN_PASSWORD) {
+        localStorage.setItem("adminMode", "true");
+        document.body.removeChild(modal);
+        renderAdminPanel();
+      } else {
+        errorEl.textContent = "كلمة المرور غير صحيحة";
+        passwordInput.style.borderColor = "var(--color-error)";
+        passwordInput.focus();
+        setTimeout(() => {
+          passwordInput.style.borderColor = "var(--color-admin)";
+          errorEl.textContent = "";
+        }, 2000);
+      }
+    };
+    
+    const handleCancel = () => {
+      document.body.removeChild(modal);
+    };
+    
+    loginBtn.addEventListener("click", handleLogin);
+    cancelBtn.addEventListener("click", handleCancel);
+    
+    passwordInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") handleLogin();
+    });
+    
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        handleCancel();
+      }
+    });
+  }
+
+  // ========== لوحة الأدمن ==========
+  async function renderAdminPanel() {
+    try {
+      const usersSnapshot = await getDocs(collection(db, "users"));
+      const users = [];
+      
+      usersSnapshot.forEach(docSnap => {
+        users.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      
+      root.innerHTML = `
+        <div class="admin-panel">
+          <div class="admin-header">
+            <div class="admin-header-title">
+              <div class="admin-logo">و</div>
+              <div>
+                <h1>ونسة - المشرف</h1>
+                <div class="admin-subtitle">التحكم الكامل في حسابات المستخدمين</div>
+              </div>
+            </div>
+            <button class="logout-btn" id="adminLogoutBtn">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+          
+          <div class="admin-stats">
+            <div class="stat-box">
+              <div class="stat-value">${users.length}</div>
+              <div class="stat-label">المستخدمين</div>
+            </div>
+          </div>
+          
+          <div class="admin-content">
+            <div class="admin-search-box">
+              <input type="text" class="admin-search-input" id="adminSearch" 
+                     placeholder="ابحث عن مستخدم بالاسم أو المعرف...">
+            </div>
+            
+            <div class="admin-list" id="usersList">
+              ${renderUsersList(users)}
+            </div>
+          </div>
+          
+          <div class="status-bar">وضع الأدمن • هدية من واصل</div>
+        </div>
+      `;
+      
+      document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("adminMode");
+        renderWelcomeScreen();
+      });
+      
+      const adminSearch = document.getElementById("adminSearch");
+      adminSearch.addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredUsers = users.filter(user => 
+          user.name.toLowerCase().includes(searchTerm) || 
+          user.id.toLowerCase().includes(searchTerm) ||
+          (user.pin && user.pin.includes(searchTerm))
+        );
+        document.getElementById("usersList").innerHTML = renderUsersList(filteredUsers, searchTerm);
+      });
+      
+    } catch (error) {
+      console.error("Error rendering admin panel:", error);
+      root.innerHTML = `
+        <div class="welcome-container">
+          <h1>خطأ في تحميل لوحة الأدمن</h1>
+          <p>${error.message}</p>
+          <button class="auth-btn auth-btn-primary" onclick="location.reload()">إعادة تحميل</button>
+        </div>
+      `;
+    }
+  }
+  
+  // ========== عرض قائمة المستخدمين في الأدمن مع زر الحذف ==========
+  function renderUsersList(users, searchTerm = "") {
+    if (users.length === 0) {
+      return '<div class="empty-state">لا يوجد مستخدمون</div>';
+    }
+    
+    return users.map(user => {
+      const name = highlightText(user.name, searchTerm);
+      const userIdHighlight = highlightText(user.id, searchTerm);
+      const pin = user.pin ? highlightText(user.pin, searchTerm) : "لا يوجد";
+      
+      return `
+        <div class="admin-item">
+          <div class="admin-item-header">
+            <div class="admin-user-name">${name}</div>
+            <div class="admin-user-id">${userIdHighlight}</div>
+          </div>
+          <div class="admin-user-email">رقم التعريف: ${pin}</div>
+          <div class="admin-user-meta">
+            <span>مسجل منذ: ${user.createdAt?.toDate ? user.createdAt.toDate().toLocaleDateString("ar-EG") : "غير معروف"}</span>
+            <button class="delete-user-btn" data-user-id="${user.id}" data-user-name="${user.name}">
+              <i class="fas fa-trash-alt"></i> حذف الحساب
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+  
+  // ========== حذف مستخدم ==========
+  async function deleteUser(userId, userName) {
+    if (!confirm(`هل أنت متأكد من حذف حساب "${userName}"؟\n\nهذا الإجراء لا يمكن التراجع عنه!`)) {
+      return;
+    }
+    
+    try {
+      // البحث عن جميع المحادثات التي يشارك فيها هذا المستخدم
+      const chatsSnapshot = await getDocs(collection(db, "chats"));
+      const userChats = [];
+      
+      chatsSnapshot.forEach(docSnap => {
+        const chat = docSnap.data();
+        if (chat.users && chat.users.includes(userId)) {
+          userChats.push(docSnap.id);
+        }
+      });
+      
+      // حذف جميع محادثات المستخدم
+      for (const chatId of userChats) {
+        // حذف جميع الرسائل في المحادثة أولاً
+        const messagesRef = collection(db, "chats", chatId, "messages");
+        const messagesSnapshot = await getDocs(messagesRef);
+        
+        for (const messageDoc of messagesSnapshot.docs) {
+          await deleteDoc(messageDoc.ref);
+        }
+        
+        // ثم حذف المحادثة نفسها
+        await deleteDoc(doc(db, "chats", chatId));
+      }
+      
+      // حذف المستخدم نفسه
+      await deleteDoc(doc(db, "users", userId));
+      
+      // إعادة تحميل لوحة الأدمن
+      alert(`تم حذف حساب "${userName}" بنجاح!`);
+      renderAdminPanel();
+      
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      alert(`حدث خطأ أثناء حذف الحساب: ${error.message}`);
+    }
+  }
+  
+  // ========== تمييز النص في البحث ==========
+  function highlightText(text, searchTerm) {
+    if (!searchTerm || !text) return text || "";
+    
+    try {
+      const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, "gi");
+      return text.toString().replace(regex, '<span class="highlight">$1</span>');
+    } catch (e) {
+      return text || "";
+    }
+  }
+
+  // ========== تسجيل جديد ==========
+  function renderRegisterScreen() {
+    root.innerHTML = `
+      <div class="form-container">
+        <button class="top-back-btn" id="topBackBtn">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <div class="app-brand-large">
+          <div class="app-logo-large">
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <h1 class="form-title">تسجيل جديد</h1>
+          <p class="form-subtitle">أنشئ حسابك للبدء</p>
+        </div>
+        
+        <div class="auth-form">
+          <div class="error-message" id="errorMessage" style="color: var(--color-error); margin-bottom: 1rem; min-height: 1.5rem;"></div>
+          
+          <input type="text" class="form-input" id="nameInput" placeholder="اسم المستخدم" autocomplete="off" autofocus>
+          <input type="email" class="form-input" id="emailInput" placeholder="البريد الإلكتروني (اختياري)">
+          
+          <button class="form-btn" id="registerSubmitBtn">إنشاء الحساب</button>
+          
+          <button class="back-btn" id="backToWelcomeBtn">
+            <i class="fas fa-arrow-right"></i> العودة للخلف
+          </button>
+        </div>
+        
+        <div class="status-bar">هدية من واصل</div>
+      </div>
+    `;
+
+    const nameInput = document.getElementById("nameInput");
+    const emailInput = document.getElementById("emailInput");
+    const errorMessage = document.getElementById("errorMessage");
+    const registerBtn = document.getElementById("registerSubmitBtn");
+    const backBtn = document.getElementById("backToWelcomeBtn");
+    const topBackBtn = document.getElementById("topBackBtn");
+
+    const handleRegister = async () => {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (!name) {
+        showError("الرجاء إدخال اسم المستخدم");
+        nameInput.focus();
+        return;
+      }
+
+      if (name.length < 2) {
+        showError("اسم المستخدم يجب أن يكون على الأقل حرفين");
+        nameInput.focus();
+        return;
+      }
+
+      try {
+        registerBtn.disabled = true;
+        registerBtn.textContent = "جاري الإنشاء...";
+
+        // توليد رقم تعريف مكون من 6 أرقام
+        const pin = Math.floor(100000 + Math.random() * 900000).toString();
+        
+        // إنشاء المستخدم
+        const userRef = await addDoc(collection(db, "users"), {
+          name,
+          email: email || "",
+          pin: pin,
+          createdAt: serverTimestamp(),
+          lastSeen: serverTimestamp()
+        });
+
+        userData = {
+          userId: userRef.id,
+          userName: name,
+          email: email,
+          pin: pin,
+          createdAt: new Date().toISOString()
+        };
+
+        renderSuccessRegistration(userRef.id, name, pin);
+
+      } catch (error) {
+        console.error("خطأ في التسجيل:", error);
+        showError("حدث خطأ أثناء التسجيل. حاول مرة أخرى: " + error.message);
+        registerBtn.disabled = false;
+        registerBtn.textContent = "إنشاء الحساب";
+      }
+    };
+
+    backBtn.addEventListener("click", renderWelcomeScreen);
+    topBackBtn.addEventListener("click", renderWelcomeScreen);
+
+    nameInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") handleRegister();
+    });
+
+    registerBtn.addEventListener("click", handleRegister);
+
+    function showError(message) {
+      errorMessage.textContent = message;
+    }
+  }
+
+  // ========== صفحة نجاح التسجيل ==========
+  function renderSuccessRegistration(newUserId, name, pin) {
+    root.innerHTML = `
+      <div class="form-container">
+        <button class="top-back-btn" id="topBackBtn">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        
+        <div class="success-info-box">
+          <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h2 class="success-title">تم إنشاء الحساب بنجاح!</h2>
+          <p class="success-subtitle">احفظ المعلومات التالية للدخول والبحث</p>
+        </div>
+        
+        <div class="auth-form">
+          <div class="info-card">
+            <div class="info-card-title">اسم المستخدم</div>
+            <div class="info-card-content">${name}</div>
+          </div>
+          
+          <div class="info-card">
+            <div class="info-card-title">معرف المستخدم</div>
+            <div class="info-card-content">${newUserId}</div>
+            <button class="copy-id-btn" id="copyUserIdBtn">
+              <i class="fas fa-copy"></i> نسخ المعرف
+            </button>
+          </div>
+          
+          <div class="info-card">
+            <div class="info-card-title">رقم التعريف</div>
+            <div class="pin-value">${pin}</div>
+            <div class="pin-warning">
+              <i class="fas fa-exclamation-triangle"></i> هذا الرقم يستخدم للبحث عنك فقط
+            </div>
+            <button class="copy-id-btn" id="copyPinBtn">
+              <i class="fas fa-copy"></i> نسخ رقم التعريف
+            </button>
+          </div>
+          
+          <div class="action-buttons">
+            <button class="quick-action-btn" id="loginNowBtn">
+              <i class="fas fa-sign-in-alt"></i> الدخول إلى الحساب الآن
+            </button>
+            
+            <button class="quick-action-btn secondary" id="continueToAppBtn">
+              <i class="fas fa-arrow-right"></i> الدخول للتطبيق
+            </button>
+            
+            <button class="back-btn" id="backToWelcomeBtn">
+              <i class="fas fa-arrow-right"></i> العودة للخلف
+            </button>
+          </div>
+        </div>
+        
+        <div class="status-bar">هدية من واصل</div>
+      </div>
+    `;
+
+    // نسخ المعرف
+    document.getElementById("copyUserIdBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(newUserId).then(() => {
+        const btn = document.getElementById("copyUserIdBtn");
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove("copied");
+        }, 2000);
+      });
+    });
+
+    // نسخ رقم التعريف
+    document.getElementById("copyPinBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(pin).then(() => {
+        const btn = document.getElementById("copyPinBtn");
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove("copied");
+        }, 2000);
+      });
+    });
+
+    // زر الدخول إلى الحساب الآن
+    document.getElementById("loginNowBtn").addEventListener("click", () => {
+      localStorage.setItem("userData", JSON.stringify(userData));
+      userId = newUserId;
+      userName = name;
+      renderMainApp();
+    });
+
+    // زر الدخول للتطبيق (الزر الرئيسي)
+    document.getElementById("continueToAppBtn").addEventListener("click", () => {
+      localStorage.setItem("userData", JSON.stringify(userData));
+      userId = newUserId;
+      userName = name;
+      renderMainApp();
+    });
+
+    // زر العودة للخلف
+    document.getElementById("backToWelcomeBtn").addEventListener("click", renderWelcomeScreen);
+    
+    // زر العودة العلوي
+    document.getElementById("topBackBtn").addEventListener("click", renderWelcomeScreen);
+  }
+
+  // ========== تسجيل الدخول ==========
+  function renderLoginScreen() {
+    root.innerHTML = `
+      <div class="form-container">
+        <button class="top-back-btn" id="topBackBtn">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <div class="app-brand-large">
+          <div class="app-logo-large">
+            <i class="fas fa-sign-in-alt"></i>
+          </div>
+          <h1 class="form-title">تسجيل الدخول</h1>
+          <p class="form-subtitle">أدخل معرف المستخدم للدخول</p>
+        </div>
+        
+        <div class="auth-form">
+          <div class="error-message" id="errorMessage" style="color: var(--color-error); margin-bottom: 1rem; min-height: 1.5rem;"></div>
+          
+          <input type="text" class="form-input" id="userIdInput" placeholder="معرف المستخدم" autocomplete="off" autofocus>
+          
+          <button class="form-btn" id="loginSubmitBtn">دخول</button>
+          
+          <button class="back-btn" id="backToWelcomeBtn">
+            <i class="fas fa-arrow-right"></i> العودة للخلف
+          </button>
+        </div>
+        
+        <div class="status-bar">هدية من واصل</div>
+      </div>
+    `;
+
+    const userIdInput = document.getElementById("userIdInput");
+    const errorMessage = document.getElementById("errorMessage");
+    const loginBtn = document.getElementById("loginSubmitBtn");
+    const backBtn = document.getElementById("backToWelcomeBtn");
+    const topBackBtn = document.getElementById("topBackBtn");
+
+    const handleLogin = async () => {
+      const inputUserId = userIdInput.value.trim();
+
+      if (!inputUserId) {
+        showError("الرجاء إدخال معرف المستخدم");
+        userIdInput.focus();
+        return;
+      }
+
+      try {
+        loginBtn.disabled = true;
+        loginBtn.textContent = "جاري التحقق...";
+
+        const userDoc = await getDoc(doc(db, "users", inputUserId));
+
+        if (!userDoc.exists()) {
+          showError("معرف المستخدم غير صحيح");
+          loginBtn.disabled = false;
+          loginBtn.textContent = "دخول";
+          return;
+        }
+
+        const user = userDoc.data();
+        
+        userData = {
+          userId: inputUserId,
+          userName: user.name,
+          email: user.email || "",
+          pin: user.pin || null,
+          createdAt: user.createdAt?.toDate?.().toISOString() || new Date().toISOString()
+        };
+
+        localStorage.setItem("userData", JSON.stringify(userData));
+        userId = inputUserId;
+        userName = user.name;
+        
+        renderMainApp();
+
+      } catch (error) {
+        console.error("خطأ في تسجيل الدخول:", error);
+        showError("حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى: " + error.message);
+        loginBtn.disabled = false;
+        loginBtn.textContent = "دخول";
+      }
+    };
+
+    backBtn.addEventListener("click", renderWelcomeScreen);
+    topBackBtn.addEventListener("click", renderWelcomeScreen);
+
+    userIdInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") handleLogin();
+    });
+
+    loginBtn.addEventListener("click", handleLogin);
+
+    function showError(message) {
+      errorMessage.textContent = message;
+    }
+  }
+
+  // ========== الواجهة الرئيسية ==========
+  function renderMainApp() {
+    root.innerHTML = `
+      <div class="app-header">
+        <div class="app-brand">
+          <div class="app-logo">و</div>
+          <div class="app-title">
+            <h1>ونسة</h1>
+            <div class="app-subtitle">محادثة</div>
+          </div>
+        </div>
+        
+        <div class="user-info-header">
+          <div class="user-avatar" style="width: 35px; height: 35px; margin-left: 0;">
+            <div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: linear-gradient(135deg, var(--color-secondary), var(--color-accent)); color: white; font-weight: bold; font-size: 1.2rem;">
+              ${userName.charAt(0)}
+            </div>
+          </div>
+          <span>${userName}</span>
+          <button class="logout-btn" title="تسجيل الخروج" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="app-container">
+        <div class="contacts-panel" id="contactsPanel">
+          <div class="tabs-container">
+            <button class="tab active" data-tab="chats">المحادثات</button>
+            <button class="tab" data-tab="search">البحث</button>
+          </div>
+          
+          <div class="tab-content active" id="chatsTab">
+            <div class="contacts-list" id="chatsList">
+              <div class="empty-state">جارٍ تحميل محادثاتك...</div>
+            </div>
+          </div>
+          
+          <div class="tab-content" id="searchTab">
+            <div class="search-container">
+              <div class="search-input-wrapper">
+                <div class="search-icon"><i class="fas fa-search"></i></div>
+                <input type="text" class="search-input" id="contactsSearch" 
+                       placeholder="ابحث برقم تعريف (6 أرقام)..." autocomplete="off">
+                <button class="search-clear" id="clearSearch">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="contacts-list" id="searchList">
+              <div class="empty-search-state">
+                <i class="fas fa-search"></i><br>
+                ابحث عن شخص باستخدام رقم التعريف الخاص به
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-panel" id="chatPanel">
+          <div class="chat-header">
+            <div class="chat-partner-info">
+              <button class="back-btn" id="backToContacts">
+                <i class="fas fa-arrow-right"></i>
+              </button>
+              <div class="chat-avatar" id="chatPartnerAvatar">
+                <div class="chat-avatar-text">?</div>
+              </div>
+              <div>
+                <div class="user-name" id="chatPartnerName">...</div>
+                <div class="user-status" id="chatPartnerStatus">
+                  <i class="fas fa-circle" style="font-size: 8px; color: var(--color-success);"></i> 
+                  <span id="chatTypeIndicator">محادثة خاصة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="messages-container" id="messagesContainer">
+            <div class="empty-state">اختر محادثة لبدء التراسل</div>
+          </div>
+          
+          <div class="message-input-container">
+            <input type="text" class="message-input" id="messageInput" placeholder="اكتب رسالة هنا..." autocomplete="off">
+            <button class="send-btn" id="sendMessageBtn">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="status-bar">متصل • ${userName} • هدية من واصل</div>
+    `;
+
+    // أحداث الأزرار
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (confirm("هل تريد تسجيل الخروج؟")) {
+        localStorage.removeItem("userData");
+        userId = null;
+        userName = null;
+        userData = null;
+        renderWelcomeScreen();
+      }
+    });
+
+    document.getElementById("backToContacts").addEventListener("click", () => {
+      document.getElementById("chatPanel").classList.remove("active");
+      currentChatId = null;
+      currentChatPartner = null;
+      currentChatType = 'private';
+    });
+
+    // إعداد التبويبات
+    setupTabs();
+    setupChatEventListeners();
+    setupSearchFunctionality();
+    loadChatsList();
+  }
+
+  // ========== إعداد التبويبات ==========
+  function setupTabs() {
+    const tabs = document.querySelectorAll(".tab");
+    
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        // إزالة النشاط من جميع التبويبات
+        tabs.forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(content => {
+          content.classList.remove("active");
+        });
+        
+        // تفعيل التبويب المحدد
+        tab.classList.add("active");
+        const tabId = tab.dataset.tab;
+        document.getElementById(`${tabId}Tab`).classList.add("active");
+        
+        // إذا كان تبويب البحث، ركز على حقل البحث
+        if (tabId === "search") {
+          document.getElementById("contactsSearch").focus();
+        }
+      });
+    });
+  }
+
+  // ========== إعداد البحث برقم التعريف ==========
+  function setupSearchFunctionality() {
+    const searchEl = document.getElementById("contactsSearch");
+    const clearBtn = document.getElementById("clearSearch");
+    const searchList = document.getElementById("searchList");
+
+    let searchTimeout = null;
+
+    searchEl.addEventListener("input", (e) => {
+      const searchTerm = e.target.value.trim();
+      
+      if (searchTimeout) clearTimeout(searchTimeout);
+      
+      searchTimeout = setTimeout(async () => {
+        if (searchTerm.length > 0) {
+          clearBtn.style.display = "block";
+          
+          // البحث فقط إذا كان المدخل رقم (6 أرقام)
+          if (/^\d{6}$/.test(searchTerm)) {
+            await searchUsersByPin(searchTerm);
+          } else {
+            searchList.innerHTML = `
+              <div class="empty-search-state">
+                <i class="fas fa-exclamation-triangle"></i><br>
+                أدخل رقم تعريف صحيح (6 أرقام فقط)
+              </div>
+            `;
+          }
+        } else {
+          clearBtn.style.display = "none";
+          searchList.innerHTML = `
+            <div class="empty-search-state">
+              <i class="fas fa-search"></i><br>
+              ابحث عن شخص باستخدام رقم التعريف الخاص به
+            </div>
+          `;
+        }
+      }, 500);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchEl.value = "";
+      clearBtn.style.display = "none";
+      searchList.innerHTML = `
+        <div class="empty-search-state">
+          <i class="fas fa-search"></i><br>
+          ابحث عن شخص باستخدام رقم التعريف الخاص به
+        </div>
+      `;
+      searchEl.focus();
+    });
+  }
+
+  // ========== البحث عن المستخدمين برقم التعريف ==========
+  async function searchUsersByPin(pin) {
+    const searchList = document.getElementById("searchList");
+    
+    searchList.innerHTML = '<div class="empty-state">جاري البحث...</div>';
+    
+    try {
+      const usersQuery = query(
+        collection(db, "users"),
+        where("pin", "==", pin)
+      );
+      
+      const usersSnapshot = await getDocs(usersQuery);
+      searchList.innerHTML = "";
+      
+      let foundUsers = false;
+      usersSnapshot.forEach(docSnap => {
+        if (docSnap.id !== userId) {
+          foundUsers = true;
+          const user = docSnap.data();
+          const userElement = createUserElement(docSnap.id, user);
+          searchList.appendChild(userElement);
+        }
+      });
+      
+      if (!foundUsers) {
+        searchList.innerHTML = `
+          <div class="empty-search-state">
+            <i class="fas fa-search"></i><br>
+            لم يتم العثور على مستخدم برقم التعريف: ${pin}
+          </div>
+        `;
+      }
+    } catch (error) {
+      console.error("خطأ في البحث:", error);
+      searchList.innerHTML = '<div class="empty-state">حدث خطأ في البحث</div>';
+    }
+  }
+
+  // ========== تحميل قائمة المحادثات ==========
+  async function loadChatsList() {
+    const chatsList = document.getElementById("chatsList");
+    
+    try {
+      // البحث عن المحادثات التي يشارك فيها المستخدم
+      const chatsQuery = query(
+        collection(db, "chats"),
+        where("users", "array-contains", userId)
+      );
+      
+      const chatsSnapshot = await getDocs(chatsQuery);
+      chatsList.innerHTML = "";
+      
+      if (chatsSnapshot.empty) {
+        chatsList.innerHTML = '<div class="empty-state">لا توجد محادثات بعد</div>';
+        return;
+      }
+      
+      // تجميع المعلومات عن المحادثات
+      const chatPromises = [];
+      chatsSnapshot.forEach(docSnap => {
+        const chat = { id: docSnap.id, ...docSnap.data() };
+        chatPromises.push(getChatDisplayInfo(chat));
+      });
+      
+      const chats = await Promise.all(chatPromises);
+      
+      // ترتيب المحادثات حسب آخر تحديث
+      chats.sort((a, b) => {
+        const timeA = a.lastUpdate?.toDate?.().getTime() || 0;
+        const timeB = b.lastUpdate?.toDate?.().getTime() || 0;
+        return timeB - timeA;
+      });
+      
+      // عرض المحادثات
+      chats.forEach(chat => {
+        const chatElement = createChatElement(chat);
+        chatsList.appendChild(chatElement);
+      });
+      
+    } catch (error) {
+      console.error("خطأ في تحميل المحادثات:", error);
+      chatsList.innerHTML = '<div class="empty-state">حدث خطأ في تحميل المحادثات</div>';
+    }
+  }
+  
+  // ========== الحصول على معلومات العرض للمحادثة ==========
+  async function getChatDisplayInfo(chat) {
+    try {
+      // محادثة خاصة فقط
+      const otherUserId = chat.users.find(id => id !== userId);
+      if (!otherUserId) return null;
+      
+      const userDoc = await getDoc(doc(db, "users", otherUserId));
+      if (!userDoc.exists()) return null;
+      
+      const user = userDoc.data();
+      
+      return {
+        id: chat.id,
+        type: 'private',
+        userId: otherUserId,
+        name: user.name,
+        pin: user.pin,
+        lastMessage: chat.lastMessage || 'لا توجد رسائل',
+        lastUpdate: chat.updatedAt,
+        avatarColor: `hsl(${parseInt(otherUserId.substring(0, 8), 16) % 360}, 70%, 65%)`
+      };
+    } catch (error) {
+      console.error("Error getting chat info:", error);
+      return null;
+    }
+  }
+  
+  // ========== إنشاء عنصر محادثة ==========
+  function createChatElement(chat) {
+    if (!chat) return null;
+    
+    const chatElement = document.createElement("div");
+    chatElement.className = `user-item`;
+    chatElement.dataset.chatId = chat.id;
+    chatElement.dataset.chatType = chat.type;
+    
+    const firstLetter = chat.name.charAt(0).toUpperCase();
+    const avatarContent = `<div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: ${chat.avatarColor}; color: white; font-weight: bold; font-size: 1.2rem;">${firstLetter}</div>`;
+    
+    const timeStr = chat.lastUpdate?.toDate ? 
+      chat.lastUpdate.toDate().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) : 
+      "";
+    
+    chatElement.innerHTML = `
+      <div class="user-avatar">
+        ${avatarContent}
+      </div>
+      <div class="user-info">
+        <div class="user-name">
+          ${chat.name}
+        </div>
+        <div class="user-status">
+          <span>${chat.lastMessage}</span>
+          ${timeStr ? `<span style="margin-right: auto; font-size: 0.7rem; color: var(--color-text-muted);">${timeStr}</span>` : ''}
+        </div>
+      </div>
+    `;
+    
+    chatElement.addEventListener("click", () => {
+      startPrivateChat(chat.userId, chat.name);
+    });
+    
+    return chatElement;
+  }
+
+  // ========== إنشاء عنصر مستخدم ==========
+  function createUserElement(userId, userData) {
+    const userElement = document.createElement("div");
+    userElement.className = "user-item";
+    userElement.dataset.userId = userId;
+    
+    const firstLetter = userData.name.charAt(0).toUpperCase();
+    const colorAngle = parseInt(userId.substring(0, 8), 16) % 360;
+    const avatarColor = `hsl(${colorAngle}, 70%, 65%)`;
+    
+    const avatarContent = `<div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: ${avatarColor}; color: white; font-weight: bold; font-size: 1.2rem;">${firstLetter}</div>`;
+    
+    userElement.innerHTML = `
+      <div class="user-avatar">
+        ${avatarContent}
+      </div>
+      <div class="user-info">
+        <div class="user-name">${userData.name}</div>
+        <div class="user-status">
+          <i class="fas fa-circle" style="font-size: 8px; color: var(--color-success);"></i> متصل
+          <div class="user-pin">رقم التعريف: ${userData.pin || 'غير متوفر'}</div>
+        </div>
+      </div>
+    `;
+    
+    userElement.addEventListener("click", () => startPrivateChat(userId, userData.name));
+    return userElement;
+  }
+
+  // ========== بدء محادثة خاصة ==========
+  async function startPrivateChat(otherUserId, otherUserName) {
+    currentChatId = userId < otherUserId ? 
+      `${userId}_${otherUserId}` : `${otherUserId}_${userId}`;
+    
+    currentChatPartner = { id: otherUserId, name: otherUserName };
+    currentChatType = 'private';
+
+    // إنشاء أو تحديث محادثة
+    await setDoc(doc(db, "chats", currentChatId), {
+      users: [userId, otherUserId],
+      type: 'private',
+      updatedAt: serverTimestamp(),
+      createdBy: userId
+    }, { merge: true });
+
+    // تحديث واجهة المحادثة
+    document.getElementById("chatPanel").classList.add("active");
+    document.getElementById("chatPartnerName").textContent = otherUserName;
+    document.getElementById("chatTypeIndicator").textContent = "محادثة خاصة";
+    
+    // عرض الحرف الأول من الاسم
+    const chatAvatar = document.getElementById("chatPartnerAvatar");
+    const firstLetter = otherUserName.charAt(0).toUpperCase();
+    const colorAngle = parseInt(otherUserId.substring(0, 8), 16) % 360;
+    const avatarColor = `hsl(${colorAngle}, 70%, 65%)`;
+    chatAvatar.innerHTML = `<div class="chat-avatar-text" style="background: ${avatarColor}">${firstLetter}</div>`;
+    
+    document.getElementById("messageInput").value = "";
+    document.getElementById("messageInput").focus();
+    
+    loadAndListenToMessages();
+    
+    // إعادة تحميل قائمة المحادثات لإضافة المحادثة الجديدة
+    loadChatsList();
+  }
+
+  // ========== إعداد أحداث المحادثة مع حذف الرسائل ==========
+  function setupChatEventListeners() {
+    const messageInput = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendMessageBtn");
+
+    const sendMessage = async () => {
+      const text = messageInput.value.trim();
+      if (!text || !currentChatId) return;
+
+      try {
+        await addDoc(collection(db, "chats", currentChatId, "messages"), {
+          senderId: userId,
+          text,
+          type: currentChatType,
+          createdAt: serverTimestamp()
+        });
+        
+        messageInput.value = "";
+        messageInput.focus();
+
+        await setDoc(doc(db, "chats", currentChatId), {
+          updatedAt: serverTimestamp(),
+          lastMessage: text.substring(0, 30) + (text.length > 30 ? "..." : "")
+        }, { merge: true });
+
+      } catch (error) {
+        console.error("خطأ في إرسال الرسالة:", error);
+      }
+    };
+
+    sendButton.addEventListener("click", sendMessage);
+    
+    messageInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  }
+
+  // ========== تحميل الرسائل مع إضافة حذف الرسائل ==========
+  function loadAndListenToMessages() {
+    const messagesContainer = document.getElementById("messagesContainer");
+    messagesContainer.innerHTML = '<div class="empty-state">جاري تحميل الرسائل...</div>';
+    
+    if (!currentChatId) return;
+
+    const messagesQuery = query(
+      collection(db, "chats", currentChatId, "messages"),
+      orderBy("createdAt", "asc")
+    );
+
+    onSnapshot(messagesQuery, (snapshot) => {
+      if (snapshot.empty) {
+        messagesContainer.innerHTML = '<div class="empty-state">لا توجد رسائل بعد. ابدأ المحادثة!</div>';
+        return;
+      }
+
+      messagesContainer.innerHTML = "";
+      
+      snapshot.forEach(docSnap => {
+        const msg = docSnap.data();
+        const isSent = msg.senderId === userId;
+        
+        const messageElement = document.createElement("div");
+        messageElement.className = `message ${isSent ? "sent" : "received"}`;
+        messageElement.dataset.messageId = docSnap.id;
+        messageElement.dataset.senderId = msg.senderId;
+        
+        const timeStr = msg.createdAt?.toDate ? 
+          msg.createdAt.toDate().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) : 
+          "الآن";
+        
+        messageElement.innerHTML = `
+          <div class="message-text">${msg.text}</div>
+          <div class="message-time">${timeStr}</div>
+        `;
+        
+        // إضافة إمكانية حذف الرسائل بالضغط المطول
+        setupMessageLongPress(messageElement, docSnap.id, isSent);
+        
+        messagesContainer.appendChild(messageElement);
+      });
+
+      setTimeout(() => {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 100);
+      
+    }, (error) => {
+      console.error("خطأ في تحميل الرسائل:", error);
+      messagesContainer.innerHTML = '<div class="empty-state">حدث خطأ في تحميل الرسائل</div>';
+    });
+  }
+
+  // ========== إعداد الضغط المطول لحذف الرسائل ==========
+  function setupMessageLongPress(messageElement, messageId, isSent) {
+    let pressTimer = null;
+    let isLongPress = false;
+    
+    // فقط للرسائل المرسلة من المستخدم الحالي
+    if (!isSent) return;
+    
+    messageElement.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isLongPress = false;
+      pressTimer = setTimeout(() => {
+        isLongPress = true;
+        showDeleteMessageModal(messageId, messageElement);
+      }, 800); // 800ms للضغط المطول
+    });
+    
+    messageElement.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      clearTimeout(pressTimer);
+      if (isLongPress) {
+        messageElement.classList.remove('long-press');
+      }
+    });
+    
+    messageElement.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      clearTimeout(pressTimer);
+      messageElement.classList.remove('long-press');
+    });
+    
+    // للماوس أيضاً
+    messageElement.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      isLongPress = false;
+      pressTimer = setTimeout(() => {
+        isLongPress = true;
+        showDeleteMessageModal(messageId, messageElement);
+      }, 800);
+    });
+    
+    messageElement.addEventListener('mouseup', (e) => {
+      e.preventDefault();
+      clearTimeout(pressTimer);
+      if (isLongPress) {
+        messageElement.classList.remove('long-press');
+      }
+    });
+    
+    messageElement.addEventListener('mouseleave', (e) => {
+      e.preventDefault();
+      clearTimeout(pressTimer);
+      messageElement.classList.remove('long-press');
+    });
+    
+    // تأثير بصرى أثناء الضغط
+    messageElement.addEventListener('touchstart', (e) => {
+      messageElement.classList.add('long-press');
+    });
+    
+    messageElement.addEventListener('mousedown', (e) => {
+      messageElement.classList.add('long-press');
+    });
+  }
+
+  // ========== عرض نافذة حذف الرسالة ==========
+  function showDeleteMessageModal(messageId, messageElement) {
+    // إزالة أي نافذة حذف سابقة
+    const existingModal = document.querySelector('.delete-message-modal');
+    if (existingModal) {
+      document.body.removeChild(existingModal);
+    }
+    
+    const modal = document.createElement('div');
+    modal.className = 'delete-message-modal';
+    modal.innerHTML = `
+      <div class="delete-message-content">
+        <div class="delete-message-icon">
+          <i class="fas fa-trash-alt"></i>
+        </div>
+        <h3 class="delete-message-title">حذف الرسالة</h3>
+        <p class="delete-message-text">هل تريد حذف هذه الرسالة؟<br>لا يمكنك حذف رسائل الآخرين</p>
+        <div class="delete-message-buttons">
+          <button class="cancel-btn" id="cancelDeleteBtn">إلغاء</button>
+          <button class="delete-btn" id="confirmDeleteBtn">حذف</button>
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // التركيز على زر الإلغاء افتراضياً
+    document.getElementById('cancelDeleteBtn').focus();
+    
+    // حدث إلغاء الحذف
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+      document.body.removeChild(modal);
+      messageElement.classList.remove('long-press');
+    });
+    
+    // حدث تأكيد الحذف
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      try {
+        await deleteDoc(doc(db, "chats", currentChatId, "messages", messageId));
+        document.body.removeChild(modal);
+        messageElement.classList.remove('long-press');
+      } catch (error) {
+        console.error('Error deleting message:', error);
+        alert('حدث خطأ أثناء حذف الرسالة');
+        document.body.removeChild(modal);
+      }
+    });
+    
+    // إغلاق النافذة عند النقر خارجها
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        document.body.removeChild(modal);
+        messageElement.classList.remove('long-press');
+      }
+    });
+    
+    // إغلاق النافذة بمفتاح ESC
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        document.body.removeChild(modal);
+        messageElement.classList.remove('long-press');
+        document.removeEventListener('keydown', handleEscape);
+      }
+    };
+    
+    document.addEventListener('keydown', handleEscape);
+  }
+
+  // ========== بدء التطبيق ==========
+  initApp();
+  
+  // إعداد حدث حذف المستخدم
+  setTimeout(() => {
+    document.addEventListener("click", async (e) => {
+      if (e.target.classList.contains("delete-user-btn") || 
+          e.target.closest(".delete-user-btn")) {
+        
+        const deleteBtn = e.target.classList.contains("delete-user-btn") ? 
+          e.target : e.target.closest(".delete-user-btn");
+        
+        if (deleteBtn.disabled) return;
+        
+        const userIdToDelete = deleteBtn.dataset.userId;
+        const userNameToDelete = deleteBtn.dataset.userName;
+        
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "جاري الحذف...";
+        
+        await deleteUser(userIdToDelete, userNameToDelete);
+      }
+    });
+  }, 1000);
+
+</script>
+</body>
+</html>
